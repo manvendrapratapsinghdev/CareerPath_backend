@@ -1,0 +1,19 @@
+{
+  "streams": [
+    {
+      "id": "science",
+      "name": "Science",
+      "categoryIds": ["science_maths", "science_bio", "science_common", "science_data", "science_paramedical"]
+    },
+    {
+      "id": "commerce",
+      "name": "Commerce",
+      "categoryIds": ["commerce_accounting", "commerce_finance", "commerce_management", "commerce_law", "commerce_banking"]
+    },
+    {
+      "id": "art",
+      "name": "Art",
+      "categoryIds": ["art_design", "art_media", "art_law", "art_social", "art_languages", "art_performing"]
+    }
+  ]
+}
