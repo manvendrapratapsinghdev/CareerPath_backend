@@ -4,3 +4,5 @@ python-dotenv
 pyngrok
 PyJWT
 Flask-Cors
+requests
+beautifulsoup4

@@ -29,3 +29,7 @@ env/
 
 # Logs
 *.log
+
+# Data enrichment temp files
+data_enrichment/temp/
+!data_enrichment/temp/.gitkeep
