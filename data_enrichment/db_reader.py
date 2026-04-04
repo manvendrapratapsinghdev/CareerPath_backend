@@ -1,12 +1,27 @@
 """Query the SQLite database for records that need enrichment."""
+import json
 import sqlite3
 
-from data_enrichment.config import DB_PATH
+from data_enrichment.config import DB_PATH, TEMP_DIR
 from data_enrichment.models import (
     BookEnrichment,
     InstituteEnrichment,
     JobSectorEnrichment,
 )
+
+VERIFIED_PATH = TEMP_DIR / "verified_records.json"
+
+
+def _load_verified() -> dict:
+    """Load verified records tracking file."""
+    if VERIFIED_PATH.exists():
+        return json.loads(VERIFIED_PATH.read_text())
+    return {}
+
+
+def save_verified(verified: dict) -> None:
+    """Save updated verified records."""
+    VERIFIED_PATH.write_text(json.dumps(verified, indent=2))
 
 
 def _connect():
