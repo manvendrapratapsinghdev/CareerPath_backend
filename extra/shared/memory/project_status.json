@@ -1,0 +1,68 @@
+{
+  "$schema": "Per-project status snapshots for reporting",
+  "version": "1.0.0",
+  "last_updated": "2026-03-26T00:00:00Z",
+
+  "snapshot_schema": {
+    "project": "backend | app | admin",
+    "timestamp": "ISO 8601",
+    "health": "green | yellow | red",
+    "health_reasons": ["string"],
+    "completion_pct": 0,
+    "velocity": {
+      "tasks_completed_last_7d": 0,
+      "avg_task_duration_hours": 0
+    },
+    "blockers": [
+      {
+        "task_id": "TASK-XXXX",
+        "blocked_by": "TASK-XXXX",
+        "since": "ISO 8601"
+      }
+    ],
+    "contract_compliance": {
+      "api_version_aligned": true,
+      "schema_drift_detected": false,
+      "last_checked": "ISO 8601"
+    },
+    "risks": [
+      {
+        "severity": "critical | high | medium | low",
+        "description": "string",
+        "mitigation": "string"
+      }
+    ]
+  },
+
+  "snapshots": {
+    "backend": {
+      "health": "green",
+      "health_reasons": [],
+      "completion_pct": 0,
+      "velocity": { "tasks_completed_last_7d": 0, "avg_task_duration_hours": 0 },
+      "blockers": [],
+      "contract_compliance": { "api_version_aligned": true, "schema_drift_detected": false, "last_checked": null },
+      "risks": []
+    },
+    "app": {
+      "health": "green",
+      "health_reasons": [],
+      "completion_pct": 0,
+      "velocity": { "tasks_completed_last_7d": 0, "avg_task_duration_hours": 0 },
+      "blockers": [],
+      "contract_compliance": { "api_version_aligned": true, "schema_drift_detected": false, "last_checked": null },
+      "risks": []
+    },
+    "admin": {
+      "health": "green",
+      "health_reasons": [],
+      "completion_pct": 0,
+      "velocity": { "tasks_completed_last_7d": 0, "avg_task_duration_hours": 0 },
+      "blockers": [],
+      "contract_compliance": { "api_version_aligned": true, "schema_drift_detected": false, "last_checked": null },
+      "risks": []
+    }
+  },
+
+  "history": []
+}

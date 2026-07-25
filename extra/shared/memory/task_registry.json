@@ -1,0 +1,32 @@
+{
+  "$schema": "Registry of all tasks with GLOBAL_TASK_IDs",
+  "version": "1.0.0",
+  "last_updated": "2026-03-26T00:00:00Z",
+  "id_counter": 0,
+
+  "id_format": "TASK-{counter:04d}",
+
+  "task_schema": {
+    "task_id": "TASK-XXXX (auto-generated)",
+    "title": "Short description",
+    "prd_ref": "PRD-XXXX",
+    "type": "feature | bugfix | infra | docs | test",
+    "priority": "P0 | P1 | P2 | P3",
+    "status": "backlog | ready | locked | in_progress | review | done | failed | escalated",
+    "project": "backend | app | admin | shared",
+    "parent_task": "TASK-XXXX or null (for subtasks)",
+    "depends_on": ["TASK-XXXX"],
+    "blocks": ["TASK-XXXX"],
+    "assigned_agent": "project agent name",
+    "created_at": "ISO 8601",
+    "updated_at": "ISO 8601",
+    "started_at": "ISO 8601 or null",
+    "completed_at": "ISO 8601 or null",
+    "retry_count": 0,
+    "max_retries": 3,
+    "failure_reason": "string or null",
+    "notes": "string or null"
+  },
+
+  "tasks": {}
+}

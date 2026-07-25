@@ -1,0 +1,50 @@
+{
+  "$schema": "Dependency graph for cross-project task coordination",
+  "version": "1.0.0",
+  "last_updated": "2026-03-26T00:00:00Z",
+  "validated": true,
+  "has_cycles": false,
+
+  "dependency_schema": {
+    "id": "DEP-XXXX",
+    "upstream_task": "TASK-XXXX (must complete first)",
+    "downstream_task": "TASK-XXXX (blocked until upstream completes)",
+    "type": "hard | soft",
+    "status": "active | resolved | broken",
+    "created_at": "ISO 8601",
+    "resolved_at": "ISO 8601 or null",
+    "notes": "string or null"
+  },
+
+  "dependency_types": {
+    "hard": "Downstream CANNOT start until upstream is DONE. Task stays LOCKED.",
+    "soft": "Downstream CAN start but may need rework. Task stays READY with warning."
+  },
+
+  "cross_project_patterns": {
+    "backend_first": {
+      "description": "Backend API must be complete before frontend consumers can integrate",
+      "flow": "backend → [app, admin]",
+      "dependency_type": "hard"
+    },
+    "contract_first": {
+      "description": "TRD contract must be defined before any implementation",
+      "flow": "shared/TRD → [backend, app, admin]",
+      "dependency_type": "hard"
+    },
+    "parallel_frontend": {
+      "description": "App and Admin can proceed in parallel once backend is ready",
+      "flow": "[app, admin] (parallel, no dependency between them)",
+      "dependency_type": "none"
+    }
+  },
+
+  "edges": [],
+
+  "adjacency_list": {
+    "upstream": {},
+    "downstream": {}
+  },
+
+  "resolution_log": []
+}

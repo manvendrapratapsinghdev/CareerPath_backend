@@ -1,0 +1,267 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\setstretch{1.2}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  pdftitle={CareerPath: A Structured Career Guidance Platform for Students},
+  pdfauthor={Manvendra Pratap Singh}
+}
+
+\titleformat{\chapter}[hang]{\normalfont\bfseries\Large}{\thechapter.}{0.6em}{}
+\titleformat{\section}[hang]{\normalfont\bfseries\large}{\thesection}{0.6em}{}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\vspace*{1.2cm}
+
+{\Huge \bfseries CAREERPATH: A STRUCTURED CAREER GUIDANCE PLATFORM\\[0.35cm] FOR STUDENTS \par}
+
+\vspace{2.3cm}
+
+{\Large A Project Report Submitted by \par}
+
+\vspace{0.6cm}
+
+{\LARGE \bfseries Manvendra Pratap Singh \par}
+
+\vspace{0.35cm}
+
+{\large ID: m25ai2122@iitj.ac.in \par}
+
+\vspace{1.8cm}
+
+{\large in partial fulfillment of the requirements for the award of the degree of \par}
+
+\vspace{0.5cm}
+
+{\Huge M.Tech \par}
+
+\vspace{1.8cm}
+
+{\large Under the Supervision of \par}
+
+\vspace{0.3cm}
+
+{\Large \bfseries Dr. Dinesh Mohan Joshi \par}
+
+\vfill
+
+% If you later add an IIT Jodhpur logo file, uncomment the line below.
+% \includegraphics[width=0.23\textwidth]{iitj_logo.png}
+
+\vspace{0.8cm}
+
+{\Large Indian Institute of Technology Jodhpur \par}
+\vspace{0.25cm}
+{\Large SCHOOL OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE [AIDE] \par}
+\vspace{0.55cm}
+{\Large April, 2026 \par}
+
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Abstract}
+CareerPath is a structured career guidance platform designed to help students make informed academic and professional decisions. The platform is especially intended for students in rural, semi-urban, and underserved areas who often lack access to organized counselling resources. Instead of relying on fragmented web searches or generic question-answer systems, CareerPath presents a guided and hierarchical view of career opportunities across multiple educational streams.
+
+The system is implemented as a three-part platform consisting of a student-facing mobile application, an administrative web panel, and a backend service layer with a database and REST APIs. The application allows students to explore streams, categories, sub-categories, and leaf-level career paths along with supporting resources such as books, institutes, and job sectors. The admin panel enables authorized users to add and manage structured content, while the backend coordinates data storage, business logic, and API delivery.
+
+This report presents the motivation, problem statement, objectives, architecture, implementation approach, and delivered components of the CareerPath project.
+
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+
+\chapter{Introduction and Background}
+Students often face difficulty while choosing educational and career pathways after Class 10 and Class 12. This difficulty is higher in regions where formal guidance systems are weak or absent. Career decisions are influenced by many factors including stream eligibility, further study options, institute availability, job prospects, recommended resources, and financial feasibility. In practice, students frequently make choices with incomplete information.
+
+Modern AI tools and search engines can answer questions effectively, but they still depend on what the student already knows to ask. This creates a discovery gap: if a student is unaware of a career option, that option may never appear in the decision process. CareerPath addresses this limitation by organizing career information into a structured navigation model so students can discover possibilities even before they know the exact questions to ask.
+
+\chapter{Problem Statement}
+Students in tier-2 cities, tier-3 cities, and rural areas often do not have timely access to reliable career guidance. Existing solutions are usually fragmented, generic, or difficult to navigate. As a result, many students:
+
+\begin{itemize}
+  \item depend on word of mouth rather than verified information,
+  \item receive broad guidance that is not aligned with their stream or interests,
+  \item fail to discover the full set of career branches available to them,
+  \item lack access to supporting data such as recommended books, institutes, and job sectors.
+\end{itemize}
+
+An additional concern is affordability. Many students need to identify practical pathways that include lower-cost institutes, scholarship-supported options, or trust-managed institutions. Without structured and searchable data, these financially realistic choices are hard to discover early.
+
+\chapter{Motivation}
+The core motivation of this project is to reduce the information gap between students who have access to guidance ecosystems and those who do not. A student in a metropolitan area may benefit from school counsellors, coaching centres, events, and informed peer groups. A student in a remote area often has none of these advantages.
+
+CareerPath is intended to make structured career knowledge accessible through a platform that is simple, mobile-friendly, and extendable. The goal is not only to answer questions, but to present a complete and navigable map of academic and professional possibilities.
+
+The primary motivation behind this project is the observed disparity in career awareness between students in urban centres and those in remote or semi-urban areas. Students in metropolitan cities typically have access to school counsellors, coaching centres, career fairs, and informed peer networks, and are therefore less likely to face a complete absence of guidance. In contrast, many students in smaller towns and rural regions must make major academic decisions without access to reliable or structured support.
+
+\chapter{Aim and Objectives}
+\section{Primary Aim}
+To develop a structured career guidance platform that organizes academic and career information into a hierarchical system and presents it to students through an accessible and user-friendly application.
+
+\section{Specific Objectives}
+\begin{itemize}
+  \item To build a structured database of career paths across major academic streams such as Science, Commerce, and Arts.
+  \item To provide students with a guided navigation flow from broad streams to specific career options.
+  \item To show supporting resources at leaf nodes, including books, institutes, and job sectors.
+  \item To provide an admin interface for managing streams, branches, books, institutes, paths, and related entities without changing source code.
+  \item To maintain all data centrally through backend APIs and database services.
+  \item To keep the platform extensible for future recommendation, search, and analytics features.
+\end{itemize}
+
+\chapter{System Overview}
+CareerPath is implemented as a three-layer platform:
+
+\section{Student/Public Application}
+The student-facing system is a Flutter application intended for public use. It allows students to:
+\begin{itemize}
+  \item create and store a profile,
+  \item explore streams and categories,
+  \item navigate through career branches in a hierarchical flow,
+  \item view detailed career information,
+  \item browse supporting books, institutes, and job sectors,
+  \item use search, bookmarks, and personalized suggestion flows.
+\end{itemize}
+
+\section{Admin Panel}
+The administrative system is a web-based panel used by authorized users to manage structured content. Through this interface, administrators can:
+\begin{itemize}
+  \item add and update streams,
+  \item manage nodes and category hierarchies,
+  \item manage books, institutes, sectors, and exams,
+  \item authenticate securely before performing data changes.
+\end{itemize}
+
+\section{Backend and Data Layer}
+The backend is implemented using Python and Flask. It provides:
+\begin{itemize}
+  \item REST APIs for public data access,
+  \item secure admin APIs for content management,
+  \item SQLite-based data storage,
+  \item business logic for career hierarchy retrieval and entity management.
+\end{itemize}
+
+\chapter{Architecture}
+\section{Conceptual Flow}
+The platform follows a simple but effective flow:
+
+\begin{enumerate}
+  \item Data is stored in the backend database.
+  \item Backend APIs expose public and admin endpoints.
+  \item The admin panel uses authenticated APIs to create and manage content.
+  \item The student app reads structured career data and displays it in an accessible form.
+\end{enumerate}
+
+\section{Hierarchical Data Model}
+Career information is organized in the following manner:
+
+\begin{verbatim}
+Stream
+  -> Category
+    -> Sub-category
+      -> Specialization
+        -> Leaf Career Node
+          -> Books
+          -> Institutes
+          -> Job Sectors
+\end{verbatim}
+
+This structure helps students start from a known stream and progressively discover increasingly specific pathways.
+
+\section{Technology Stack}
+\begin{center}
+\begin{tabular}{p{0.28\textwidth} p{0.58\textwidth}}
+\toprule
+\textbf{Layer} & \textbf{Technology} \\
+\midrule
+Student App & Flutter / Dart \\
+Admin Panel & Next.js / React / TypeScript \\
+Backend API & Python / Flask \\
+Database & SQLite \\
+Authentication & JWT-based admin authentication \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\chapter{Key Features}
+\section{Features for Students}
+\begin{itemize}
+  \item Onboarding and profile creation
+  \item Stream-based suggestions
+  \item Explore tab for full career discovery
+  \item Hierarchical navigation with drill-down screens
+  \item Leaf detail view with resource aggregation
+  \item Search and bookmarks
+  \item Offline-friendly local data support
+\end{itemize}
+
+\section{Features for Administrators}
+\begin{itemize}
+  \item Login-protected admin access
+  \item CRUD management for streams and nodes
+  \item Resource management for books, institutes, sectors, and exams
+  \item Backend-connected data control without developer intervention
+\end{itemize}
+
+\section{Features for the Backend}
+\begin{itemize}
+  \item Public read APIs
+  \item Admin write APIs
+  \item Centralized database handling
+  \item CORS support for admin integration
+  \item Modular route organization
+\end{itemize}
+
+\chapter{Implementation Summary}
+The implemented project currently includes the major building blocks required for a functional structured career guidance platform.
+
+\section{Student/Public App}
+The public-facing application has been implemented as a Flutter app with profile flow, home experience, suggestions, exploration, bookmarks, quiz support, feedback flow, analytics hooks, and localized UI support. The app uses a structured career data service and local persistence to support a stable user experience.
+
+\section{Admin Panel}
+The admin panel has been implemented as a Next.js application. It includes an admin login screen, dashboard structure, API integration, and management interfaces for streams, resources, and related entities. This enables content updates without direct modification of backend code or database files.
+
+\section{Backend}
+The backend has been implemented in Flask with blueprint-based route registration, SQLite connectivity, public endpoints, admin endpoints, and JWT-based access control for management actions. It acts as the central system responsible for storage, retrieval, and mutation of all structured data.
+
+\section{Research Contribution and Data Curation}
+This MTP project is not limited to building the application, admin panel, and backend infrastructure. A major research component of the work is the collection, verification, structuring, and integration of authentic career data into the platform. Once the system is fully stable, the next major phase of the project will focus on feeding the platform with a large and reliable knowledge base covering 100+ courses and pathways across multiple academic streams.
+
+This data curation effort is central to the research value of the project. The usefulness of CareerPath depends not only on software design, but also on whether the information presented to students is authentic, relevant, and systematically organized. Therefore, during the later phase of the MTP, especially in the fourth semester, significant effort will be devoted to expanding the database with validated course, institute, and career-path information so that the system becomes a genuinely useful guidance platform rather than only a technical prototype.
+
+\chapter{Delivered Items}
+The final delivered items of the project are listed below:
+
+\begin{enumerate}
+  \item \textbf{Student/Public Application:} A public-facing application for students to explore structured career paths and related resources.
+  \item \textbf{Admin Panel:} An administrative web panel used to manage streams, branches, books, institutes, paths, and additional platform features.
+  \item \textbf{Backend:} The complete backend layer including database management, API services, and execution support for the platform.
+\end{enumerate}
+
+\chapter{Conclusion}
+CareerPath is a practical and scalable step toward equitable access to career guidance. By structuring information into a navigable hierarchy and combining it with supporting resources, the platform helps students move from uncertainty to informed exploration. The separation into app, admin panel, and backend also makes the system maintainable and extensible.
+
+The project demonstrates how a carefully designed software platform can address a real educational gap. With future enhancements such as advanced search, affordability-aware filtering, analytics, and stronger recommendation systems, CareerPath can evolve into a broader ecosystem for student guidance and decision support.
+
+\end{document}

@@ -1,0 +1,131 @@
+{
+  "$schema": "Communication protocol for all agents in the orchestration system",
+  "version": "1.0.0",
+
+  "message_schema": {
+    "message_id": {
+      "type": "string",
+      "format": "MSG-{timestamp}-{random4}",
+      "description": "Unique message identifier"
+    },
+    "sender": {
+      "type": "string",
+      "enum": [
+        "global_orchestrator",
+        "communication_agent",
+        "documentation_agent",
+        "dependency_agent",
+        "consistency_agent",
+        "progress_agent",
+        "backend_agent",
+        "app_agent",
+        "admin_agent",
+        "human"
+      ],
+      "description": "Agent sending the message"
+    },
+    "receiver": {
+      "type": "string",
+      "enum": ["global_orchestrator", "communication_agent", "documentation_agent", "dependency_agent", "consistency_agent", "progress_agent", "backend_agent", "app_agent", "admin_agent", "human", "broadcast"],
+      "description": "Target agent. 'broadcast' sends to all agents."
+    },
+    "project": {
+      "type": "string",
+      "enum": ["backend", "app", "admin", "shared", "all"],
+      "description": "Which project this message concerns"
+    },
+    "task_id": {
+      "type": "string",
+      "nullable": true,
+      "description": "GLOBAL_TASK_ID if task-related, null otherwise"
+    },
+    "dependency_id": {
+      "type": "string",
+      "nullable": true,
+      "description": "DEP-XXXX if dependency-related, null otherwise"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "task_create",
+        "task_assign",
+        "task_start",
+        "task_complete",
+        "task_fail",
+        "task_retry",
+        "task_escalate",
+        "task_lock",
+        "task_unlock",
+        "dependency_add",
+        "dependency_resolve",
+        "dependency_cycle_detected",
+        "contract_update",
+        "contract_breaking_change",
+        "contract_drift_detected",
+        "schema_sync",
+        "doc_update",
+        "progress_report",
+        "health_check",
+        "conflict_detected",
+        "reconciliation_start",
+        "reconciliation_complete",
+        "human_approval_request",
+        "human_approval_response",
+        "system_alert"
+      ],
+      "description": "What action this message represents"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Action-specific data"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "acknowledged", "processing", "completed", "failed", "rejected"],
+      "description": "Current status of this message/request"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["critical", "high", "normal", "low"],
+      "description": "Message urgency"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "ISO 8601",
+      "description": "When the message was created"
+    },
+    "confidence_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Agent's confidence in this action (0-100). Below 60 triggers human review."
+    },
+    "requires_ack": {
+      "type": "boolean",
+      "description": "Whether receiver must acknowledge this message"
+    },
+    "correlation_id": {
+      "type": "string",
+      "nullable": true,
+      "description": "Links related messages in a workflow chain"
+    }
+  },
+
+  "routing_rules": {
+    "all_messages_logged": "Every message is appended to /shared/logs/message_log.jsonl",
+    "orchestrator_hub": "All cross-agent messages route through global_orchestrator unless sender/receiver are in same project",
+    "broadcast_fan_out": "Broadcast messages are logged once and delivered to all agents",
+    "human_escalation": "Messages to 'human' are written to /shared/audit/escalations.jsonl and block until response"
+  },
+
+  "confidence_thresholds": {
+    "auto_approve": 80,
+    "warn_and_proceed": 60,
+    "require_human_review": 0,
+    "descriptions": {
+      "80-100": "Agent proceeds autonomously",
+      "60-79": "Agent proceeds but logs warning for async review",
+      "0-59": "Agent pauses and requests human approval"
+    }
+  }
+}

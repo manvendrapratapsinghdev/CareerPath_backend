@@ -1,0 +1,37 @@
+// TEMPLATE: Custom Hook for CareerPath Admin
+// Place in hooks/ directory
+// Replace all <PLACEHOLDERS> before use
+
+import { useState, useEffect, useCallback } from "react"
+import api from "@/lib/api"
+
+interface Use<EntityName>Result {
+  items: <EntityType>[]
+  loading: boolean
+  error: string
+  refresh: () => void
+}
+
+export function use<EntityName>(): Use<EntityName>Result {
+  const [items, setItems] = useState<<EntityType>[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+
+  const refresh = useCallback(() => {
+    setLoading(true)
+    setError("")
+    api.get("/api/admin/<resource_path>")
+      .then(r => setItems(r.data))
+      .catch(err => {
+        const e = err as { response?: { data?: { error?: string } } }
+        setError(e.response?.data?.error || "Failed to load")
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  useEffect(() => {
+    refresh()
+  }, [refresh])
+
+  return { items, loading, error, refresh }
+}

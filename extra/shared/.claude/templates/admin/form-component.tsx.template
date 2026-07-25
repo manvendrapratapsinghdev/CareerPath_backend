@@ -1,0 +1,48 @@
+// TEMPLATE: Form Component for CareerPath Admin
+// Replace all <PLACEHOLDERS> before use
+
+"use client"
+
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+
+interface <EntityName>FormData {
+  name: string
+  description: string
+  // ADD MORE FIELDS
+}
+
+interface Props {
+  form: <EntityName>FormData
+  onChange: (form: <EntityName>FormData) => void
+}
+
+export default function <EntityName>Form({ form, onChange }: Props) {
+  return (
+    <div className="space-y-4">
+      <div>
+        <Label htmlFor="name">Name</Label>
+        <Input
+          id="name"
+          value={form.name}
+          onChange={e => onChange({ ...form, name: e.target.value })}
+          placeholder="Enter name"
+        />
+      </div>
+
+      <div>
+        <Label htmlFor="description">Description</Label>
+        <Textarea
+          id="description"
+          value={form.description}
+          onChange={e => onChange({ ...form, description: e.target.value })}
+          placeholder="Enter description"
+          rows={3}
+        />
+      </div>
+
+      {/* ADD MORE FIELDS FOLLOWING THE SAME PATTERN */}
+    </div>
+  )
+}

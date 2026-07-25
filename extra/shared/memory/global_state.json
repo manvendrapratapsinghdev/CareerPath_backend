@@ -1,0 +1,88 @@
+{
+  "$schema": "Global state of the CareerPath orchestration system",
+  "version": "1.0.0",
+  "last_updated": "2026-03-26T00:00:00Z",
+  "updated_by": "global_orchestrator",
+
+  "system": {
+    "status": "active",
+    "mode": "autonomous",
+    "human_approval_required": false,
+    "pending_escalations": []
+  },
+
+  "projects": {
+    "backend": {
+      "directory": "CareerPath_backend",
+      "status": "active",
+      "health": "green",
+      "agent_status": "idle",
+      "last_sync": null,
+      "task_counts": {
+        "backlog": 0,
+        "ready": 0,
+        "locked": 0,
+        "in_progress": 0,
+        "review": 0,
+        "done": 0,
+        "failed": 0
+      },
+      "completion_pct": 0,
+      "api_contract_version": null,
+      "last_commit": null
+    },
+    "app": {
+      "directory": "CareerPath_app",
+      "status": "active",
+      "health": "green",
+      "agent_status": "idle",
+      "last_sync": null,
+      "task_counts": {
+        "backlog": 0,
+        "ready": 0,
+        "locked": 0,
+        "in_progress": 0,
+        "review": 0,
+        "done": 0,
+        "failed": 0
+      },
+      "completion_pct": 0,
+      "api_contract_version": null,
+      "last_commit": null
+    },
+    "admin": {
+      "directory": "CareerPath_admin",
+      "status": "active",
+      "health": "green",
+      "agent_status": "idle",
+      "last_sync": null,
+      "task_counts": {
+        "backlog": 0,
+        "ready": 0,
+        "locked": 0,
+        "in_progress": 0,
+        "review": 0,
+        "done": 0,
+        "failed": 0
+      },
+      "completion_pct": 0,
+      "api_contract_version": null,
+      "last_commit": null
+    }
+  },
+
+  "global_metrics": {
+    "total_tasks": 0,
+    "completed_tasks": 0,
+    "blocked_tasks": 0,
+    "failed_tasks": 0,
+    "global_completion_pct": 0,
+    "critical_risks": 0,
+    "active_dependencies": 0,
+    "contract_drift_alerts": 0
+  },
+
+  "locks": [],
+
+  "recent_events": []
+}

@@ -1,0 +1,184 @@
+// TEMPLATE: CRUD Page for CareerPath Admin
+// Replace all <PLACEHOLDERS> before use
+// Usage: Copy this template when creating a new CRUD management page
+
+"use client"
+
+import { useEffect, useState } from "react"
+import api from "@/lib/api"
+import { <EntityType> } from "@/lib/types"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import CrudModal from "@/components/CrudModal"
+import ConfirmDialog from "@/components/ConfirmDialog"
+import { Plus, Pencil, Trash2 } from "lucide-react"
+import <EntityName>Form from "./components/<EntityName>Form"
+
+// -- Form type (subset of entity for create/edit) --
+interface <EntityName>FormData {
+  name: string
+  description: string
+  // ADD MORE FIELDS
+}
+
+const emptyForm: <EntityName>FormData = {
+  name: "",
+  description: "",
+  // ADD MORE DEFAULTS
+}
+
+export default function <EntityName>Page() {
+  // -- State --
+  const [items, setItems] = useState<<EntityType>[]>([])
+  const [loading, setLoading] = useState(true)
+  const [modalOpen, setModalOpen] = useState(false)
+  const [editTarget, setEditTarget] = useState<<EntityType> | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<<EntityType> | null>(null)
+  const [form, setForm] = useState<<EntityName>FormData>(emptyForm)
+  const [saving, setSaving] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [error, setError] = useState("")
+
+  // -- Data Fetching --
+  useEffect(() => {
+    loadItems()
+  }, [])
+
+  function loadItems() {
+    setLoading(true)
+    api.get("/api/admin/<resource_path>")
+      .then(r => setItems(r.data))
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }
+
+  // -- Modal Handlers --
+  function openCreate() {
+    setEditTarget(null)
+    setForm(emptyForm)
+    setError("")
+    setModalOpen(true)
+  }
+
+  function openEdit(item: <EntityType>) {
+    setEditTarget(item)
+    setForm({
+      name: item.name,
+      description: item.description || "",
+      // MAP MORE FIELDS
+    })
+    setError("")
+    setModalOpen(true)
+  }
+
+  // -- CRUD Operations --
+  async function handleSave() {
+    setSaving(true)
+    setError("")
+    try {
+      if (editTarget) {
+        await api.put(`/api/admin/<resource_path>/${editTarget.id}`, form)
+      } else {
+        await api.post("/api/admin/<resource_path>", form)
+      }
+      setModalOpen(false)
+      loadItems()
+    } catch (err) {
+      const e = err as { response?: { data?: { error?: string } } }
+      setError(e.response?.data?.error || "Save failed")
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget) return
+    setDeleting(true)
+    try {
+      await api.delete(`/api/admin/<resource_path>/${deleteTarget.id}`)
+      setDeleteTarget(null)
+      loadItems()
+    } catch {
+      // silent fail
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  // -- Loading Skeleton --
+  if (loading) {
+    return (
+      <div className="p-6 space-y-4">
+        <div className="h-8 w-48 bg-muted animate-pulse rounded" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="h-32 bg-muted animate-pulse rounded-lg" />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  // -- Render --
+  return (
+    <div className="p-6 space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold"><PAGE_TITLE></h1>
+        <Button onClick={openCreate}>
+          <Plus className="w-4 h-4 mr-2" /> Add <ENTITY_LABEL>
+        </Button>
+      </div>
+
+      {/* Grid */}
+      {items.length === 0 ? (
+        <p className="text-muted-foreground">No items yet. Click &quot;Add&quot; to create one.</p>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {items.map(item => (
+            <Card key={item.id}>
+              <CardHeader>
+                <CardTitle className="text-base flex items-center justify-between">
+                  <span>{item.name}</span>
+                  <div className="flex gap-1">
+                    <Button size="icon" variant="ghost" onClick={() => openEdit(item)}>
+                      <Pencil className="w-4 h-4" />
+                    </Button>
+                    <Button size="icon" variant="ghost" onClick={() => setDeleteTarget(item)}>
+                      <Trash2 className="w-4 h-4 text-destructive" />
+                    </Button>
+                  </div>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {item.description || "No description"}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {/* Create/Edit Modal */}
+      <CrudModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onSubmit={handleSave}
+        title={editTarget ? "Edit <ENTITY_LABEL>" : "Add <ENTITY_LABEL>"}
+        loading={saving}
+      >
+        <<EntityName>Form form={form} onChange={setForm} />
+        {error && <p className="text-sm text-destructive mt-2">{error}</p>}
+      </CrudModal>
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        open={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleDelete}
+        loading={deleting}
+      />
+    </div>
+  )
+}

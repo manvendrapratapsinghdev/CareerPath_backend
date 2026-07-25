@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout -b *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(flutter analyze)",
+      "Bash(flutter test)",
+      "Bash(flutter test *)",
+      "Bash(dart format *)",
+      "Bash(dart fix --apply)",
+      "Bash(flutter pub get)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx next build)",
+      "Bash(npx next lint)",
+      "Bash(python3 -m pytest *)",
+      "Bash(python3 -m flake8 *)",
+      "Bash(wc:*)",
+      "Bash(find /Users/manvendra/Documents/Project/CareerPath/CareerPath_backend *)",
+      "Bash(find /Users/manvendra/Documents/Project/CareerPath/CareerPath_app *)",
+      "Bash(find /Users/manvendra/Documents/Project/CareerPath/CareerPath_admin *)",
+      "Bash(python3:*)",
+      "Bash(/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/venv/bin/pip install:*)"
+    ]
+  }
+}
