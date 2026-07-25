@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc:*)",
+      "Bash(find /Users/manvendra/Documents/Project/CareerPath/CareerPath_backend -name *.py -exec wc -l {} +)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "mcp__plugin_code-review-graph_code-review-graph__list_graph_stats_tool",
+      "mcp__plugin_code-review-graph_code-review-graph__build_or_update_graph_tool",
+      "Bash(pip3 install:*)",
+      "Bash(pip3 --version)",
+      "Bash(source venv/bin/activate)",
+      "Bash(pip install:*)",
+      "Bash(git status:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

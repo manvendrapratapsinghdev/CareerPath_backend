@@ -1,0 +1,527 @@
+{
+  "pipeline_id": "pipe_9b5e940673",
+  "feature_description": "Add exams CRUD with public listing and admin management",
+  "phase": "done",
+  "created_at": 1775319104.550743,
+  "updated_at": 1775319104.757173,
+  "structured_requirement": {
+    "title": "Add Exam feature",
+    "description": "Add exams CRUD with public listing and admin management",
+    "functional_requirements": [
+      "Admin can create a new Exam with required fields",
+      "Admin can list all exams",
+      "Admin can update an existing Exam by ID",
+      "Admin can delete a Exam by ID",
+      "Public users can list all exams",
+      "Public users can view a single Exam by ID"
+    ],
+    "non_functional_requirements": [
+      "All admin routes must require JWT authentication",
+      "SQL queries must use parameterized queries to prevent injection",
+      "Database connections must be properly closed after use",
+      "Input validation must strip whitespace and check for empty values"
+    ],
+    "edge_cases": [
+      "Creating Exam with empty/whitespace-only name returns 400",
+      "Updating non-existent Exam returns 404",
+      "Deleting non-existent Exam returns 404",
+      "Creating duplicate Exam handles gracefully (if unique constraint)",
+      "Request without valid JWT token returns 401 on admin routes",
+      "Malformed JSON body returns 400"
+    ],
+    "acceptance_criteria": [
+      "GET /api/exams returns a JSON array of all exams",
+      "GET /api/exams/<id> returns a single Exam object or 404",
+      "POST /api/admin/exams creates a new Exam and returns 201",
+      "PUT /api/admin/exams/<id> updates the Exam and returns 200",
+      "DELETE /api/admin/exams/<id> deletes and returns 204",
+      "Admin routes return 401 without valid JWT",
+      "POST with empty name returns 400",
+      "Migration script creates exams table successfully"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/exams",
+        "scope": "public",
+        "description": "List all exams",
+        "request_body": {},
+        "response_body": {},
+        "query_params": [],
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/exams/<int:exam_id>",
+        "scope": "public",
+        "description": "Get single Exam by ID",
+        "request_body": {},
+        "response_body": {},
+        "query_params": [],
+        "auth_required": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/admin/exams",
+        "scope": "admin",
+        "description": "Admin list exams",
+        "request_body": {},
+        "response_body": {},
+        "query_params": [],
+        "auth_required": true
+      },
+      {
+        "method": "POST",
+        "path": "/api/admin/exams",
+        "scope": "admin",
+        "description": "Create Exam",
+        "request_body": {
+          "name": "string (required)"
+        },
+        "response_body": {},
+        "query_params": [],
+        "auth_required": true
+      },
+      {
+        "method": "PUT",
+        "path": "/api/admin/exams/<int:exam_id>",
+        "scope": "admin",
+        "description": "Update Exam",
+        "request_body": {
+          "name": "string (required)"
+        },
+        "response_body": {},
+        "query_params": [],
+        "auth_required": true
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/admin/exams/<int:exam_id>",
+        "scope": "admin",
+        "description": "Delete Exam",
+        "request_body": {},
+        "response_body": {},
+        "query_params": [],
+        "auth_required": true
+      }
+    ],
+    "db_changes": [
+      {
+        "change_type": "create_table",
+        "table": "exams",
+        "columns": [
+          "id INTEGER PK AUTOINCREMENT",
+          "name TEXT NOT NULL"
+        ],
+        "references": {},
+        "sql": "CREATE TABLE IF NOT EXISTS exams (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    name        TEXT NOT NULL\n);"
+      }
+    ],
+    "validation_rules": {
+      "name": [
+        "required",
+        "non-empty after strip",
+        "type: string"
+      ]
+    },
+    "affected_files": [],
+    "new_files": [
+      "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/admin/exams.py",
+      "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/public/exams.py"
+    ],
+    "entity_name": "Exam",
+    "entity_slug": "exam",
+    "entity_plural": "exams"
+  },
+  "atomic_tasks": [
+    {
+      "id": "task_dc51f867",
+      "title": "Create exams database migration",
+      "description": "Create migration script for exams table(s)",
+      "priority": "TaskPriority.CRITICAL",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Migration script creates exams table successfully"
+      ],
+      "edge_cases": [],
+      "files_to_create": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/db/add_exams.py"
+      ],
+      "files_to_modify": [],
+      "revision_feedback": "",
+      "revision_source": "",
+      "endpoints": [],
+      "db_changes": [
+        {
+          "change_type": "create_table",
+          "table": "exams",
+          "columns": [
+            "id INTEGER PK AUTOINCREMENT",
+            "name TEXT NOT NULL"
+          ],
+          "references": {},
+          "sql": "CREATE TABLE IF NOT EXISTS exams (\n    id          INTEGER PRIMARY KEY AUTOINCREMENT,\n    name        TEXT NOT NULL\n);"
+        }
+      ],
+      "validation_rules": {}
+    },
+    {
+      "id": "task_79098dfc",
+      "title": "Create exams admin CRUD blueprint",
+      "description": "Admin endpoints: list, create, update, delete exams",
+      "priority": "TaskPriority.HIGH",
+      "depends_on": [
+        "task_dc51f867"
+      ],
+      "acceptance_criteria": [
+        "POST /api/admin/exams creates a new Exam and returns 201",
+        "PUT /api/admin/exams/<id> updates the Exam and returns 200",
+        "DELETE /api/admin/exams/<id> deletes and returns 204",
+        "Admin routes return 401 without valid JWT",
+        "POST with empty name returns 400"
+      ],
+      "edge_cases": [
+        "Creating Exam with empty/whitespace-only name returns 400",
+        "Updating non-existent Exam returns 404",
+        "Deleting non-existent Exam returns 404",
+        "Request without valid JWT token returns 401 on admin routes"
+      ],
+      "files_to_create": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/admin/exams.py"
+      ],
+      "files_to_modify": [],
+      "revision_feedback": "",
+      "revision_source": "",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/admin/exams",
+          "scope": "admin",
+          "description": "Admin list exams",
+          "request_body": {},
+          "response_body": {},
+          "query_params": [],
+          "auth_required": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/admin/exams",
+          "scope": "admin",
+          "description": "Create Exam",
+          "request_body": {
+            "name": "string (required)"
+          },
+          "response_body": {},
+          "query_params": [],
+          "auth_required": true
+        },
+        {
+          "method": "PUT",
+          "path": "/api/admin/exams/<int:exam_id>",
+          "scope": "admin",
+          "description": "Update Exam",
+          "request_body": {
+            "name": "string (required)"
+          },
+          "response_body": {},
+          "query_params": [],
+          "auth_required": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/admin/exams/<int:exam_id>",
+          "scope": "admin",
+          "description": "Delete Exam",
+          "request_body": {},
+          "response_body": {},
+          "query_params": [],
+          "auth_required": true
+        }
+      ],
+      "db_changes": [],
+      "validation_rules": {
+        "name": [
+          "required",
+          "non-empty after strip",
+          "type: string"
+        ]
+      }
+    },
+    {
+      "id": "task_91a1cd66",
+      "title": "Create exams public read-only blueprint",
+      "description": "Public endpoints: list and get single exam",
+      "priority": "TaskPriority.NORMAL",
+      "depends_on": [
+        "task_dc51f867"
+      ],
+      "acceptance_criteria": [
+        "GET /api/exams returns a JSON array of all exams",
+        "GET /api/exams/<id> returns a single Exam object or 404"
+      ],
+      "edge_cases": [
+        "Updating non-existent Exam returns 404",
+        "Deleting non-existent Exam returns 404"
+      ],
+      "files_to_create": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/public/exams.py"
+      ],
+      "files_to_modify": [],
+      "revision_feedback": "",
+      "revision_source": "",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/exams",
+          "scope": "public",
+          "description": "List all exams",
+          "request_body": {},
+          "response_body": {},
+          "query_params": [],
+          "auth_required": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/exams/<int:exam_id>",
+          "scope": "public",
+          "description": "Get single Exam by ID",
+          "request_body": {},
+          "response_body": {},
+          "query_params": [],
+          "auth_required": false
+        }
+      ],
+      "db_changes": [],
+      "validation_rules": {}
+    },
+    {
+      "id": "task_d7fbf479",
+      "title": "Register exams blueprints",
+      "description": "Patch blueprints/__init__.py to import and register exams blueprints",
+      "priority": "TaskPriority.LOW",
+      "depends_on": [
+        "task_79098dfc",
+        "task_91a1cd66"
+      ],
+      "acceptance_criteria": [
+        "Blueprints for exams are registered and accessible"
+      ],
+      "edge_cases": [],
+      "files_to_create": [],
+      "files_to_modify": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/__init__.py"
+      ],
+      "revision_feedback": "",
+      "revision_source": "",
+      "endpoints": [],
+      "db_changes": [],
+      "validation_rules": {}
+    }
+  ],
+  "task_states": {
+    "task_dc51f867": {
+      "task_id": "task_dc51f867",
+      "status": "committed",
+      "developer_attempts": 1,
+      "review_status": "pass",
+      "review_attempts": 1,
+      "review_feedback": [],
+      "qa_status": "pass",
+      "qa_attempts": 1,
+      "qa_feedback": [],
+      "commit_hash": "af3f02a",
+      "files_written": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/db/add_exams.py"
+      ],
+      "files_modified": []
+    },
+    "task_79098dfc": {
+      "task_id": "task_79098dfc",
+      "status": "committed",
+      "developer_attempts": 1,
+      "review_status": "pass",
+      "review_attempts": 1,
+      "review_feedback": [],
+      "qa_status": "pass",
+      "qa_attempts": 1,
+      "qa_feedback": [],
+      "commit_hash": "7147d94",
+      "files_written": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/admin/exams.py"
+      ],
+      "files_modified": []
+    },
+    "task_91a1cd66": {
+      "task_id": "task_91a1cd66",
+      "status": "committed",
+      "developer_attempts": 1,
+      "review_status": "pass",
+      "review_attempts": 1,
+      "review_feedback": [],
+      "qa_status": "pass",
+      "qa_attempts": 1,
+      "qa_feedback": [],
+      "commit_hash": "4e3aad2",
+      "files_written": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/public/exams.py"
+      ],
+      "files_modified": []
+    },
+    "task_d7fbf479": {
+      "task_id": "task_d7fbf479",
+      "status": "committed",
+      "developer_attempts": 1,
+      "review_status": "pass",
+      "review_attempts": 1,
+      "review_feedback": [],
+      "qa_status": "pass",
+      "qa_attempts": 1,
+      "qa_feedback": [],
+      "commit_hash": "4aecea6",
+      "files_written": [],
+      "files_modified": [
+        "/Users/manvendra/Documents/Project/CareerPath/CareerPath_backend/api/blueprints/__init__.py"
+      ]
+    }
+  },
+  "current_task_id": "task_d7fbf479",
+  "history": [
+    {
+      "timestamp": 1775319104.551925,
+      "agent_role": "requirement",
+      "task_id": null,
+      "action": "passed",
+      "detail": "Parsed requirement: Add Exam feature \u2014 6 functional reqs, 8 acceptance criteria"
+    },
+    {
+      "timestamp": 1775319104.553338,
+      "agent_role": "task_breakdown",
+      "task_id": null,
+      "action": "passed",
+      "detail": "Broke down into 4 atomic tasks"
+    },
+    {
+      "timestamp": 1775319104.5549939,
+      "agent_role": "developer",
+      "task_id": "task_dc51f867",
+      "action": "passed",
+      "detail": "Code generated for: Create exams database migration"
+    },
+    {
+      "timestamp": 1775319104.555632,
+      "agent_role": "review",
+      "task_id": "task_dc51f867",
+      "action": "passed",
+      "detail": "Code review PASSED. 0 warnings."
+    },
+    {
+      "timestamp": 1775319104.561804,
+      "agent_role": "qa",
+      "task_id": "task_dc51f867",
+      "action": "passed",
+      "detail": "QA PASSED. All 1 criteria satisfied."
+    },
+    {
+      "timestamp": 1775319104.611985,
+      "agent_role": "commit",
+      "task_id": "task_dc51f867",
+      "action": "passed",
+      "detail": "Committed: af3f02a \u2014 Create exams database migration"
+    },
+    {
+      "timestamp": 1775319104.613424,
+      "agent_role": "developer",
+      "task_id": "task_79098dfc",
+      "action": "passed",
+      "detail": "Code generated for: Create exams admin CRUD blueprint"
+    },
+    {
+      "timestamp": 1775319104.613939,
+      "agent_role": "review",
+      "task_id": "task_79098dfc",
+      "action": "passed",
+      "detail": "Code review PASSED. 0 warnings."
+    },
+    {
+      "timestamp": 1775319104.617549,
+      "agent_role": "qa",
+      "task_id": "task_79098dfc",
+      "action": "passed",
+      "detail": "QA PASSED. All 5 criteria satisfied."
+    },
+    {
+      "timestamp": 1775319104.661849,
+      "agent_role": "commit",
+      "task_id": "task_79098dfc",
+      "action": "passed",
+      "detail": "Committed: 7147d94 \u2014 Create exams admin CRUD blueprint"
+    },
+    {
+      "timestamp": 1775319104.6632571,
+      "agent_role": "developer",
+      "task_id": "task_91a1cd66",
+      "action": "passed",
+      "detail": "Code generated for: Create exams public read-only blueprint"
+    },
+    {
+      "timestamp": 1775319104.663763,
+      "agent_role": "review",
+      "task_id": "task_91a1cd66",
+      "action": "passed",
+      "detail": "Code review PASSED. 0 warnings."
+    },
+    {
+      "timestamp": 1775319104.6674309,
+      "agent_role": "qa",
+      "task_id": "task_91a1cd66",
+      "action": "passed",
+      "detail": "QA PASSED. All 2 criteria satisfied."
+    },
+    {
+      "timestamp": 1775319104.70893,
+      "agent_role": "commit",
+      "task_id": "task_91a1cd66",
+      "action": "passed",
+      "detail": "Committed: 4e3aad2 \u2014 Create exams public read-only blueprint"
+    },
+    {
+      "timestamp": 1775319104.710838,
+      "agent_role": "developer",
+      "task_id": "task_d7fbf479",
+      "action": "passed",
+      "detail": "Code generated for: Register exams blueprints"
+    },
+    {
+      "timestamp": 1775319104.711379,
+      "agent_role": "review",
+      "task_id": "task_d7fbf479",
+      "action": "passed",
+      "detail": "Code review PASSED. 0 warnings."
+    },
+    {
+      "timestamp": 1775319104.715053,
+      "agent_role": "qa",
+      "task_id": "task_d7fbf479",
+      "action": "passed",
+      "detail": "QA PASSED. All 1 criteria satisfied."
+    },
+    {
+      "timestamp": 1775319104.756219,
+      "agent_role": "commit",
+      "task_id": "task_d7fbf479",
+      "action": "passed",
+      "detail": "Committed: 4aecea6 \u2014 Register exams blueprints"
+    }
+  ],
+  "result": {
+    "pipeline_id": "pipe_9b5e940673",
+    "phase": "done",
+    "total_tasks": 4,
+    "committed": 4,
+    "failed": 0,
+    "pending": 0,
+    "current_task": "task_d7fbf479",
+    "history_entries": 18,
+    "elapsed_seconds": 0.2
+  }
+}
